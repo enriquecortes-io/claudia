@@ -118,12 +118,14 @@ const WK=[
  {s:3,r:12,p:40,t:'Add a little weight and go back to 12.'}];
 const DN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const DAYS=[...Array(28)].map((_,i)=>i+1), TR=DAYS.filter(d=>[1,3,5].includes(d%7)), KEY='rutina-hamasseh-v1';
-let S={done:{},kg:{}};
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={done:o.done||{},kg:o.kg||{}}}catch(e){}
+let S={done:{},lb:{}};
+// Weights saved by the first version were in kg: convert them once.
+const toLb=k=>Object.fromEntries(Object.entries(k).map(([d,x])=>[d,Object.fromEntries(Object.entries(x).map(([i,v])=>{const n=parseFloat(String(v).replace(',','.'));return [i,n?String(Math.round(n*2.20462*2)/2):'']}))]));
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={done:o.done||{},lb:o.lb||toLb(o.kg||{})}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('msg').textContent='This browser won’t save your data. Use Copy log before you close the page.'}};
 let cur=TR.find(d=>!S.done[d])||TR[11];
 const week=d=>WK[Math.ceil(d/7)-1];
-const last=(id,d)=>{const p=TR.filter(x=>x<d&&S.kg[x]?.[id]).pop();return p?S.kg[p][id]:''};
+const last=(id,d)=>{const p=TR.filter(x=>x<d&&S.lb[x]?.[id]).pop();return p?S.lb[p][id]:''};
 function cal(){
  $('cal').innerHTML=['M','T','W','T','F','S','S'].map(x=>`<small>${x}</small>`).join('')+DAYS.map(d=>TR.includes(d)?`<button class="d${S.done[d]?' ok':''}" data-d="${d}" aria-pressed="${d===cur}" aria-label="Day ${d}, workout${S.done[d]?', done':''}">${d}</button>`:`<div class="d">${d}</div>`).join('');
  $('ndone').textContent=TR.filter(d=>S.done[d]).length+'/12';
@@ -135,14 +137,14 @@ function ses(){
  $('stitle').textContent=`Day ${cur}, ${DN[(cur-1)%7]}`;
  $('splan').textContent=`Week ${n}: ${w.s} sets of ${w.r} reps`;
  $('snote').textContent=w.t;
- $('list').innerHTML=EX.map(([id,name,m,tip,v],i)=>`<li><div><h3>${i+1}. ${name}</h3><p class="mute">${m}</p><p class="dose">${id==='plancha'?`${w.s} × ${w.p} sec`:`${w.s} × ${w.r}`}</p><p class="tip">${tip}</p><a class="vid" href="${yt(v)}" target="_blank" rel="noopener">Watch form video</a></div>${id==='plancha'?'':`<div class="log"><label for="kg-${id}">Weight used (kg)<input id="kg-${id}" data-x="${id}" inputmode="decimal" autocomplete="off" maxlength="6"></label><p class="last"></p></div>`}</li>`).join('');
- document.querySelectorAll('[data-x]').forEach(e=>{const id=e.dataset.x,l=last(id,cur);e.value=S.kg[cur]?.[id]||'';e.closest('.log').querySelector('.last').textContent=l?`Last time: ${l} kg`:(id==='talones'?'You can start with no weight.':'')});
+ $('list').innerHTML=EX.map(([id,name,m,tip,v],i)=>`<li><div><h3>${i+1}. ${name}</h3><p class="mute">${m}</p><p class="dose">${id==='plancha'?`${w.s} × ${w.p} sec`:`${w.s} × ${w.r}`}</p><p class="tip">${tip}</p><a class="vid" href="${yt(v)}" target="_blank" rel="noopener">Watch form video</a></div>${id==='plancha'?'':`<div class="log"><label for="lb-${id}">Weight used (lb)<input id="lb-${id}" data-x="${id}" inputmode="decimal" autocomplete="off" maxlength="6"></label><p class="last"></p></div>`}</li>`).join('');
+ document.querySelectorAll('[data-x]').forEach(e=>{const id=e.dataset.x,l=last(id,cur);e.value=S.lb[cur]?.[id]||'';e.closest('.log').querySelector('.last').textContent=l?`Last time: ${l} lb`:(id==='talones'?'You can start with no weight.':'')});
 }
 $('cal').onclick=e=>{const b=e.target.closest('[data-d]');if(b){cur=+b.dataset.d;cal();ses();$('cal').querySelector(`[data-d="${cur}"]`).focus()}};
-$('list').oninput=e=>{const x=e.target.dataset.x;if(!x)return;(S.kg[cur]??={})[x]=e.target.value.replace(/[^\d.,]/g,'');save()};
+$('list').oninput=e=>{const x=e.target.dataset.x;if(!x)return;(S.lb[cur]??={})[x]=e.target.value.replace(/[^\d.,]/g,'');save()};
 $('done').onclick=()=>{if(S.done[cur])delete S.done[cur];else S.done[cur]=1;save();cal()};
 $('copy').onclick=async()=>{
- const t=TR.filter(d=>S.done[d]||Object.values(S.kg[d]||{}).some(Boolean)).map(d=>`Day ${d}${S.done[d]?' (done)':''}: `+(EX.filter(x=>S.kg[d]?.[x[0]]).map(x=>`${x[1]} ${S.kg[d][x[0]]} kg`).join(', ')||'no weights logged')).join('\n');
+ const t=TR.filter(d=>S.done[d]||Object.values(S.lb[d]||{}).some(Boolean)).map(d=>`Day ${d}${S.done[d]?' (done)':''}: `+(EX.filter(x=>S.lb[d]?.[x[0]]).map(x=>`${x[1]} ${S.lb[d][x[0]]} lb`).join(', ')||'no weights logged')).join('\n');
  if(!t){$('msg').textContent='Nothing logged yet.';return}
  try{await navigator.clipboard.writeText(t);$('msg').textContent='Log copied. You can now paste it into a message.'}catch(e){$('msg').style.whiteSpace='pre-line';$('msg').textContent=t}};
 $('wk').innerHTML=WK.map((w,i)=>`<div><span>Week ${i+1}</span><b>${w.s} × ${w.r}</b><p>${w.t}</p><span>Plank: ${w.s} × ${w.p} sec</span></div>`).join('');
