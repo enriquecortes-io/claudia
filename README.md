@@ -1,1 +1,1 @@
-# Rutina de fuerza de Hamasseh
+# Hamasseh's strength program

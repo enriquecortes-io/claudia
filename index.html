@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rutina de fuerza de Hamasseh</title>
-<meta name="claude:search" content="Rutina de fuerza de 28 días para principiantes, tres días por semana con nueve ejercicios de cuerpo completo. Calendario para elegir la sesión, series y repeticiones de cada semana, vídeos de técnica y registro de pesos y días hechos. Fondo negro con naranja, tabla de gimnasio.">
+<title>Hamasseh's strength program</title>
+<meta name="claude:search" content="28-day beginner strength program, three days a week with nine full-body exercises. Calendar to pick a workout, sets and reps for each week, form videos, and a log of weights and completed days. Black and orange gym workout chart.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -32,10 +32,10 @@ header p{margin-top:12px;max-width:52ch;font-weight:600}
 .stats span{font-size:14px;font-weight:600}
 </style>
 <header><div class="in">
-<h1>Rutina de fuerza de <span id="name">Hamasseh</span></h1>
-<p>Cuerpo completo, tres días por semana durante cuatro semanas. Cada semana sube un poco la exigencia.</p>
+<h1><span id="name">Hamasseh</span>’s strength program</h1>
+<p>Full body, three days a week for four weeks. Each week gets a little more challenging.</p>
 <div class="stats">
-<div><b>28</b><span>días</span></div><div><b>3</b><span>por semana</span></div><div><b>9</b><span>ejercicios</span></div><div><b id="ndone">0/12</b><span>hechas</span></div>
+<div><b>28</b><span>days</span></div><div><b>3</b><span>per week</span></div><div><b>9</b><span>exercises</span></div><div><b id="ndone">0/12</b><span>done</span></div>
 </div></div></header>
 <main>
 <style>
@@ -47,8 +47,8 @@ button.d.ok{background:var(--or);color:#111}
 button.d[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
 </style>
 <section>
-<h2>Calendario</h2>
-<p class="mute">Toca un día de entrenamiento para ver su sesión. En naranja vivo, las que ya están hechas. El resto de días son de descanso; caminar viene bien.</p>
+<h2>Calendar</h2>
+<p class="mute">Tap a training day to see its workout. Completed workouts turn bright orange. All other days are rest days, and a walk is a great idea.</p>
 <div class="cal" id="cal"></div>
 </section>
 <style>
@@ -70,8 +70,8 @@ button.d[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
 <section>
 <h2 id="stitle"></h2><p class="plan" id="splan"></p><p class="mute" id="snote"></p>
 <ol id="list"></ol>
-<div class="end"><button class="btn" id="done"></button><button class="btn" id="copy">Copiar registro</button></div>
-<p class="mute" id="msg" role="status" style="margin-top:10px">Los pesos y días se guardan solos en este navegador.</p>
+<div class="end"><button class="btn" id="done"></button><button class="btn" id="copy">Copy log</button></div>
+<p class="mute" id="msg" role="status" style="margin-top:10px">Your weights and completed days save automatically in this browser.</p>
 </section>
 <style>
 .wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
@@ -83,69 +83,69 @@ button.d[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
 footer{padding:44px 0 48px;color:var(--mute);font-size:14px;max-width:68ch}
 </style>
 <section>
-<h2>Cómo se progresa</h2>
+<h2>How you’ll progress</h2>
 <div class="wk" id="wk"></div>
 </section>
 <section>
-<h2>Antes de empezar</h2>
+<h2>Before you start</h2>
 <ul class="rules">
-<li>Calienta 5 minutos de cinta o bici y haz una serie suave de los tres primeros ejercicios.</li>
-<li>Elige un peso con el que acabes la serie pudiendo hacer 2 o 3 repeticiones más con buena técnica.</li>
-<li>Descansa de 60 a 90 segundos entre series.</li>
-<li>En las semanas 2 y 3 mantén el peso y suma series o repeticiones. En la 4, sube lo mínimo disponible solo en los ejercicios que completaste con buena técnica.</li>
-<li>Si un día no puedes, muévelo al siguiente, dejando al menos un día de descanso entre sesiones.</li>
+<li>Warm up for 5 minutes on the treadmill or bike, then do one light set of each of the first three exercises.</li>
+<li>Choose a weight that leaves you able to do 2 or 3 more reps with good form at the end of each set.</li>
+<li>Rest 60 to 90 seconds between sets.</li>
+<li>In weeks 2 and 3, keep the same weight and add sets or reps. In week 4, go up by the smallest increment available, only on exercises you completed with good form.</li>
+<li>If you miss a day, move it to the next one, keeping at least one rest day between workouts.</li>
 </ul>
 </section>
-<footer>Para si notas dolor agudo, mareo o presión en el pecho. Consulta con un profesional antes de empezar si tienes alguna lesión o condición médica.</footer>
+<footer>Stop if you feel sharp pain, dizziness, or chest pressure. Check with a health care professional before starting if you have an injury or medical condition.</footer>
 </main>
 <script>
 {
 const $=i=>document.getElementById(i), yt=id=>'https://www.youtube.com/watch?v='+id;
 const EX=[
- ['goblet','Sentadilla goblet','Cuádriceps y glúteo','Mancuerna pegada al pecho. Baja como si te sentaras, con los talones apoyados.','5HHITKuLxUs'],
- ['rdl','Peso muerto rumano con mancuernas','Femoral y glúteo','Lleva la cadera atrás con la espalda recta y las mancuernas cerca de las piernas.','9j_L1KgpK8Y'],
- ['press','Press de pecho con mancuernas','Pecho y tríceps','Túmbate en un banco plano, con los hombros atrás y las muñecas rectas.','nUCEU3oqu6g'],
- ['jalon','Jalón al pecho en polea','Espalda','Baja la barra hasta la parte alta del pecho sin balancearte.','YhUPIm4scdA'],
- ['lateral','Elevaciones laterales','Hombros','Sube los brazos hasta la altura del hombro, con poco peso y sin impulso.','V3LaKO8iZUE'],
- ['curl','Curl de bíceps con mancuernas','Bíceps','Codos pegados al cuerpo y bajada lenta.','rqy0oxx__sU'],
- ['triceps','Extensión de tríceps en polea','Tríceps','Codos quietos junto al cuerpo. Estira del todo abajo.','Fv7v6IAHc0I'],
- ['talones','Elevación de talones de pie','Gemelos','Sube al máximo, para un segundo arriba y baja despacio.','1BL4681pIz4'],
- ['plancha','Plancha','Abdomen','Cuerpo en línea recta, abdomen y glúteo apretados. No contengas la respiración.','vtHwItMJpR0']];
+ ['goblet','Goblet squat','Quads and glutes','Hold the dumbbell close to your chest. Lower as if sitting down, keeping your heels on the floor.','zsN2WvklwDk'],
+ ['rdl','Dumbbell Romanian deadlift','Hamstrings and glutes','Push your hips back with a flat back, keeping the dumbbells close to your legs.','hQgFixeXdZo'],
+ ['press','Dumbbell bench press','Chest and triceps','Lie on a flat bench with your shoulders pulled back and your wrists straight.','M0tN99QgPyU'],
+ ['jalon','Lat pulldown','Back','Pull the bar down to your upper chest without swinging.','AKl1em_pH_c'],
+ ['lateral','Dumbbell lateral raise','Shoulders','Raise your arms to shoulder height, using light weight and no momentum.','XPPfnSEATJA'],
+ ['curl','Dumbbell biceps curl','Biceps','Keep your elbows at your sides and lower slowly.','oZ7P1EHPkQw'],
+ ['triceps','Cable triceps pushdown','Triceps','Keep your elbows still at your sides. Fully straighten your arms at the bottom.','4aIY0A12wQc'],
+ ['talones','Standing calf raise','Calves','Rise as high as you can, pause for one second at the top, and lower slowly.','hPA98_r-6e4'],
+ ['plancha','Forearm plank','Core','Keep your body in a straight line with your abs and glutes tight. Don’t hold your breath.','BjGVnfGk6j8']];
 const WK=[
- {s:2,r:12,p:20,t:'Aprende la técnica con peso cómodo.'},
- {s:3,r:12,p:25,t:'Mismo peso, una serie más.'},
- {s:3,r:15,p:30,t:'Mismo peso, más repeticiones.'},
- {s:3,r:12,p:40,t:'Sube algo de peso y vuelve a 12.'}];
-const DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+ {s:2,r:12,p:20,t:'Learn the form with a comfortable weight.'},
+ {s:3,r:12,p:25,t:'Same weight, one more set.'},
+ {s:3,r:15,p:30,t:'Same weight, more reps.'},
+ {s:3,r:12,p:40,t:'Add a little weight and go back to 12.'}];
+const DN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const DAYS=[...Array(28)].map((_,i)=>i+1), TR=DAYS.filter(d=>[1,3,5].includes(d%7)), KEY='rutina-hamasseh-v1';
 let S={done:{},kg:{}};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={done:o.done||{},kg:o.kg||{}}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('msg').textContent='Este navegador no deja guardar datos. Usa Copiar registro antes de cerrar.'}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('msg').textContent='This browser won’t save your data. Use Copy log before you close the page.'}};
 let cur=TR.find(d=>!S.done[d])||TR[11];
 const week=d=>WK[Math.ceil(d/7)-1];
 const last=(id,d)=>{const p=TR.filter(x=>x<d&&S.kg[x]?.[id]).pop();return p?S.kg[p][id]:''};
 function cal(){
- $('cal').innerHTML=['L','M','X','J','V','S','D'].map(x=>`<small>${x}</small>`).join('')+DAYS.map(d=>TR.includes(d)?`<button class="d${S.done[d]?' ok':''}" data-d="${d}" aria-pressed="${d===cur}" aria-label="Día ${d}, entrenamiento${S.done[d]?', hecho':''}">${d}</button>`:`<div class="d">${d}</div>`).join('');
+ $('cal').innerHTML=['M','T','W','T','F','S','S'].map(x=>`<small>${x}</small>`).join('')+DAYS.map(d=>TR.includes(d)?`<button class="d${S.done[d]?' ok':''}" data-d="${d}" aria-pressed="${d===cur}" aria-label="Day ${d}, workout${S.done[d]?', done':''}">${d}</button>`:`<div class="d">${d}</div>`).join('');
  $('ndone').textContent=TR.filter(d=>S.done[d]).length+'/12';
- $('done').textContent=S.done[cur]?'Sesión hecha ✓':'Marcar sesión como hecha';
+ $('done').textContent=S.done[cur]?'Workout done ✓':'Mark workout as done';
  $('done').className='btn'+(S.done[cur]?'':' on');
 }
 function ses(){
  const w=week(cur),n=Math.ceil(cur/7);
- $('stitle').textContent=`Día ${cur}, ${DN[(cur-1)%7].toLowerCase()}`;
- $('splan').textContent=`Semana ${n}: ${w.s} series de ${w.r} repeticiones`;
+ $('stitle').textContent=`Day ${cur}, ${DN[(cur-1)%7]}`;
+ $('splan').textContent=`Week ${n}: ${w.s} sets of ${w.r} reps`;
  $('snote').textContent=w.t;
- $('list').innerHTML=EX.map(([id,name,m,tip,v],i)=>`<li><div><h3>${i+1}. ${name}</h3><p class="mute">${m}</p><p class="dose">${id==='plancha'?`${w.s} × ${w.p} s`:`${w.s} × ${w.r}`}</p><p class="tip">${tip}</p><a class="vid" href="${yt(v)}" target="_blank" rel="noopener">Ver vídeo de técnica</a></div>${id==='plancha'?'':`<div class="log"><label for="kg-${id}">Peso usado (kg)<input id="kg-${id}" data-x="${id}" inputmode="decimal" autocomplete="off" maxlength="6"></label><p class="last"></p></div>`}</li>`).join('');
- document.querySelectorAll('[data-x]').forEach(e=>{const id=e.dataset.x,l=last(id,cur);e.value=S.kg[cur]?.[id]||'';e.closest('.log').querySelector('.last').textContent=l?`Última vez: ${l} kg`:(id==='talones'?'Puedes empezar sin peso.':'')});
+ $('list').innerHTML=EX.map(([id,name,m,tip,v],i)=>`<li><div><h3>${i+1}. ${name}</h3><p class="mute">${m}</p><p class="dose">${id==='plancha'?`${w.s} × ${w.p} sec`:`${w.s} × ${w.r}`}</p><p class="tip">${tip}</p><a class="vid" href="${yt(v)}" target="_blank" rel="noopener">Watch form video</a></div>${id==='plancha'?'':`<div class="log"><label for="kg-${id}">Weight used (kg)<input id="kg-${id}" data-x="${id}" inputmode="decimal" autocomplete="off" maxlength="6"></label><p class="last"></p></div>`}</li>`).join('');
+ document.querySelectorAll('[data-x]').forEach(e=>{const id=e.dataset.x,l=last(id,cur);e.value=S.kg[cur]?.[id]||'';e.closest('.log').querySelector('.last').textContent=l?`Last time: ${l} kg`:(id==='talones'?'You can start with no weight.':'')});
 }
 $('cal').onclick=e=>{const b=e.target.closest('[data-d]');if(b){cur=+b.dataset.d;cal();ses();$('cal').querySelector(`[data-d="${cur}"]`).focus()}};
 $('list').oninput=e=>{const x=e.target.dataset.x;if(!x)return;(S.kg[cur]??={})[x]=e.target.value.replace(/[^\d.,]/g,'');save()};
 $('done').onclick=()=>{if(S.done[cur])delete S.done[cur];else S.done[cur]=1;save();cal()};
 $('copy').onclick=async()=>{
- const t=TR.filter(d=>S.done[d]||Object.values(S.kg[d]||{}).some(Boolean)).map(d=>`Día ${d}${S.done[d]?' (hecho)':''}: `+(EX.filter(x=>S.kg[d]?.[x[0]]).map(x=>`${x[1]} ${S.kg[d][x[0]]} kg`).join(', ')||'sin pesos')).join('\n');
- if(!t){$('msg').textContent='Todavía no hay nada apuntado.';return}
- try{await navigator.clipboard.writeText(t);$('msg').textContent='Registro copiado. Ya puedes pegarlo en un mensaje.'}catch(e){$('msg').style.whiteSpace='pre-line';$('msg').textContent=t}};
-$('wk').innerHTML=WK.map((w,i)=>`<div><span>Semana ${i+1}</span><b>${w.s} × ${w.r}</b><p>${w.t}</p><span>Plancha: ${w.s} × ${w.p} s</span></div>`).join('');
+ const t=TR.filter(d=>S.done[d]||Object.values(S.kg[d]||{}).some(Boolean)).map(d=>`Day ${d}${S.done[d]?' (done)':''}: `+(EX.filter(x=>S.kg[d]?.[x[0]]).map(x=>`${x[1]} ${S.kg[d][x[0]]} kg`).join(', ')||'no weights logged')).join('\n');
+ if(!t){$('msg').textContent='Nothing logged yet.';return}
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='Log copied. You can now paste it into a message.'}catch(e){$('msg').style.whiteSpace='pre-line';$('msg').textContent=t}};
+$('wk').innerHTML=WK.map((w,i)=>`<div><span>Week ${i+1}</span><b>${w.s} × ${w.r}</b><p>${w.t}</p><span>Plank: ${w.s} × ${w.p} sec</span></div>`).join('');
 cal();ses();
 }
 </script>
